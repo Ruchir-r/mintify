@@ -1,0 +1,63 @@
+---
+title: "Authentication & First API Call"
+description: "A quick guide to authenticating and making your first Waves API request."
+sidebarTitle: "Auth & First API Call"
+---
+
+# Getting Started with Waves: Authentication & First Call
+
+Welcome to the Waves Platform! This guide shows you how to quickly authenticate and make your very first API call, confirming your setup is correct. You'll need an **API Key** obtained from the Waves dashboard to follow along.
+
+---
+
+## Endpoint
+
+For our first call, we will use a base endpoint to test connectivity and authentication.
+
+| Component | Detail |
+| :--- | :--- |
+| **URL** | `https://api.smallest.ai/v4/status` (Example status endpoint) |
+| **Method** | `GET` |
+
+---
+
+## Basic Required Headers
+
+All Waves API requests require your API Key to be passed in the `Authorization` header.
+
+| Header Name | Value | Description |
+| :--- | :--- | :--- |
+| `Authorization` | `Bearer YOUR_API_KEY` | Your unique Waves API Key. **Required.** |
+| `Content-Type` | `application/json` | The format of the request body. |
+
+---
+
+## Sample Request (cURL)
+
+Use this `curl` command to test your authentication by retrieving the API status. **Remember to replace `YOUR_API_KEY` with your actual key.**
+
+```bash
+curl -X GET '[https://api.smallest.ai/v4/status](https://api.smallest.ai/v4/status)' \
+-H 'Authorization: Bearer YOUR_API_KEY' \
+-H 'Content-Type: application/json'
+```
+
+---
+
+## Sample Response
+
+A successful request will return a `200 OK` status code and a JSON object confirming the service is operational:
+
+```json
+{
+  "status": "operational",
+  "version": "v4.0.0",
+  "message": "Welcome to Waves Platform."
+}
+```
+
+---
+
+## 💡 Quick Tip on Usage
+
+Always store your API Key as an **environment variable** rather than hardcoding it directly in your application code. This practice is crucial for security and simplifies key management as your application grows.
